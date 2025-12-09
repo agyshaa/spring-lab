@@ -1,21 +1,29 @@
 package com.example.lab01.xmltask;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Component("myWeapon") // Оголошуємо бін і даємо йому ім'я
+@Entity
+@Data
+@NoArgsConstructor
 public class Weapon {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Value("${game.weapon.name}") // Spring сам вставить значення сюди
     private String model;
 
-    // Сеттер більше не потрібен для @Value, але можна залишити
-    public void setModel(String model) {
+    @ManyToOne
+    @JoinColumn(name = "character_id")
+    private Character owner;
+
+    public Weapon(String model) {
         this.model = model;
     }
 
     @Override
     public String toString() {
-        return "Weapon: " + model;
+        return "Weapon{id=" + id + ", model='" + model + "'}";
     }
 }
