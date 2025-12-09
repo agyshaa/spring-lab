@@ -1,8 +1,14 @@
 package com.example.lab01.xmltask;
 
-public class Character {
-    private Weapon weapon;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
+@Component("myCharacter")
+public class Character {
+    private final Weapon weapon;
+
+    // Впроваджуємо залежність через конструктор
+    @Autowired 
     public Character(Weapon weapon) {
         this.weapon = weapon;
     }

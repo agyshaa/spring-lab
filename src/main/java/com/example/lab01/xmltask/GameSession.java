@@ -1,19 +1,33 @@
-package com.example.lab01.xmltask; // <--- Цей рядок критично важливий!
+package com.example.lab01.xmltask;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component("myGameSession")
 public class GameSession {
+    
+    @Autowired
     private Character character;
 
-    public void setCharacter(Character character) {
-        this.character = character;
+    // Метод, який запуститься автоматично ПІСЛЯ створення біна
+    @PostConstruct
+    public void init() {
+        System.out.println(">> [INIT METHOD] GameSession is preparing...");
     }
 
     public void startGame() {
-        System.out.println("--- XML LAB STARTED ---");
+        System.out.println("--- ANNOTATION LAB STARTED ---");
         if (character != null) {
             character.showInventory();
-        } else {
-            System.out.println("Error: Character not initialized!");
         }
-        System.out.println("-----------------------");
+        System.out.println("------------------------------");
     }
-}
+
+    // Метод, який запуститься ПЕРЕД закриттям програми
+    @PreDestroy
+    public void cleanup() {
+        System.out.println(">> [DESTROY METHOD] Cleaning up resources...");
+    }
+} 
